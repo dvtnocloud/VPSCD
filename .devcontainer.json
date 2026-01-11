@@ -1,0 +1,47 @@
+{
+
+  "name": "Dockurr Windows VM Dev",
+
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+
+  "features": {
+
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+
+      "version": "latest"
+
+    }
+
+  },
+
+  "runArgs": [
+
+    "--privileged"
+
+  ],
+
+  "postStartCommand": "docker run --rm --name windows-vm --privileged -p 8006:8006 -v /workspaces/windows:/storage -e CPU_CORES=16 -e RAM_SIZE=32G -e DISK_SIZE=200G -e VERSION=11 dockurr/windows",
+
+  "mounts": [
+
+    "source=${localWorkspaceFolder}/windows,target=/workspaces/windows,type=bind"
+
+  ],
+
+  "forwardPorts": [8006],
+
+  "customizations": {
+
+    "vscode": {
+
+      "extensions": [
+
+        "ms-azuretools.vscode-docker"
+
+      ]
+
+    }
+
+  }
+
+}
